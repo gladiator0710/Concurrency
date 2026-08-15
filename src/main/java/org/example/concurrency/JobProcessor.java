@@ -1,11 +1,17 @@
 package org.example.concurrency;
 
 public class JobProcessor {
+    private JobStats jobStats;
 
+    public JobProcessor(JobStats jobStats) {
+        this.jobStats = jobStats;
+    }
     public void process(Job job) {
 
         System.out.println(
-                "Processing job: " + job.getId()
+                "Processing " + job.getId()
+                        + " on thread: "
+                        + Thread.currentThread().getName()
         );
 
         try {
@@ -13,9 +19,11 @@ public class JobProcessor {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-
+        jobStats.increment();
         System.out.println(
-                "Completed job: " + job.getId()
+                "Processing " + job.getId()
+                        + " on thread: "
+                        + Thread.currentThread().getName()
         );
     }
 }
